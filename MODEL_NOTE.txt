@@ -1,0 +1,28 @@
+ABOUT THE MISSING MODEL FILE
+=============================
+
+You won't find rf_model_minimal_features.pkl in this repo — it's about 128MB,
+and GitHub blocks anything over 100MB. Rather than mess with Git LFS for a
+file anyone can regenerate in a couple minutes, it's just left out.
+
+If you want the trained model, here's how to get it:
+
+1. Install the dependencies:
+   pip install -r requirements.txt
+
+2. Get the UNSW-NB15 dataset (training-set.csv and testing-set.csv) and put
+   them in an "archive" folder in the project root. Dataset link is in the
+   README.
+
+3. Run these in order:
+   python data-cleant.py
+   python feature-engineer.py
+   python train-model.py
+
+That last step trains the model and saves it as rf_model_minimal_features.pkl
+right in your project folder, plus a feature importance chart. Takes a few
+minutes depending on your machine.
+
+That's it — same model, same ~95% accuracy, just built fresh instead of
+downloaded from a stranger's repo (which is honestly the safer way to handle
+a pickle file anyway).
