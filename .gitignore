@@ -1,0 +1,5 @@
+archive/
+*.csv
+__pycache__/
+.DS_Store
+rf_model_minimal_features.pkl

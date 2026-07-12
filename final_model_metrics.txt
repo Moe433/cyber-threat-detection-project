@@ -1,0 +1,11 @@
+UNSW-NB15 Detection Model Report
+Accuracy: 0.9519
+
+              precision    recall  f1-score   support
+
+           0       0.93      0.94      0.93     18600
+           1       0.96      0.96      0.96     32935
+
+    accuracy                           0.95     51535
+   macro avg       0.95      0.95      0.95     51535
+weighted avg       0.95      0.95      0.95     51535
