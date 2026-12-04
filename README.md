@@ -12,8 +12,8 @@ This is a research portfolio project. It is not a production-deployed IDS.
 - Candidate A: existing deduplicated training data.
 - Candidate C: conflict-cleaned official training data with at most five
   observations retained per identical raw-feature group.
-- Final release-candidate evaluation will use a separate bundle and report
-  namespace so Candidate A artifacts remain intact.
+- Candidate C was evaluated separately using its own model bundle and report
+  namespace, preserving the original Candidate A artifacts.
 - A license has not yet been selected. Do not assume a license is granted
   until one is added explicitly.
 
@@ -148,11 +148,12 @@ Candidate C training:
 python train-model.py --candidate c
 ```
 
-Candidate C has not been officially evaluated until the separate Candidate C
-metrics command is run:
+Candidate C has already been officially evaluated on the untouched official
+test partition. To intentionally rerun the evaluation and replace its existing
+reports, use:
 
 ```powershell
-python metrics.py --candidate c
+python metrics.py --candidate c --force
 ```
 
 Once `reports/candidate_c_test_metrics.json` exists, repeating the evaluation
