@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.870026235242676,
+  "attack_miss_rate": 0.013257742874790436,
+  "average_precision_pr_auc": 0.9839252220707547,
+  "classification_report": {
+    "0 (normal)": {
+      "f1-score": 0.8340955954171253,
+      "precision": 0.9781462492273009,
+      "recall": 0.727027027027027,
+      "support": 37000.0
+    },
+    "1 (attack)": {
+      "f1-score": 0.8931641424478101,
+      "precision": 0.8157976327260127,
+      "recall": 0.9867422571252096,
+      "support": 45332.0
+    },
+    "accuracy": 0.870026235242676,
+    "macro avg": {
+      "f1-score": 0.8636298689324677,
+      "precision": 0.8969719409766568,
+      "recall": 0.8568846420761183,
+      "support": 82332.0
+    },
+    "weighted avg": {
+      "f1-score": 0.866618737986175,
+      "precision": 0.8887570994041896,
+      "recall": 0.870026235242676,
+      "support": 82332.0
+    }
+  },
+  "confusion_matrix": {
+    "fn": 601,
+    "fp": 10100,
+    "labels": [
+      0,
+      1
+    ],
+    "matrix": [
+      [
+        26900,
+        10100
+      ],
+      [
+        601,
+        44731
+      ]
+    ],
+    "tn": 26900,
+    "tp": 44731
+  },
+  "data": {
+    "attack_category_counts_descriptive_only": {
+      "Analysis": 677,
+      "Backdoor": 583,
+      "DoS": 4089,
+      "Exploits": 11132,
+      "Fuzzers": 6062,
+      "Generic": 18871,
+      "Normal": 37000,
+      "Reconnaissance": 3496,
+      "Shellcode": 378,
+      "Worms": 44
+    },
+    "class_distribution": {
+      "0": 37000,
+      "1": 45332
+    },
+    "cleaned_test_path": "archive/UNSW_NB15_test_cleaned.csv",
+    "row_count": 82332,
+    "sha256": "08513180415f605f3feaa7e7cc028e80fb3b39d2b467ebe2387bcca4cf3af33d"
+  },
+  "evaluation_type": "final official-test evaluation",
+  "false_positive_rate": 0.27297297297297296,
+  "model": {
+    "bundle_format": "phase-b-v1",
+    "bundle_sha256": "1a0064c113caab07a72e4978d0213ffd43a9fffa35dc379c9c5788e8eb9805e6",
+    "selected_model_name": "RandomForestClassifier"
+  },
+  "positive_class": 1,
+  "roc_auc": 0.9799876914106376,
+  "threshold": 0.5,
+  "training_candidate": "C_capped_multiplicity_5",
+  "versions": {
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1"
+  }
+}

@@ -1,0 +1,4 @@
+candidate,rows,class_0,class_1,class_0_pct,class_1_pct,unique_feature_groups,repeated_feature_groups,extra_duplicate_rows,maximum_group_multiplicity,largest_group_multiplicity_values
+A_current_cleaned,100811,51661,49150,0.5124539980756069,0.4875460019243932,100811,0,0,1,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+B_full_multiplicity,174401,55604,118797,0.3188284470845924,0.6811715529154075,100811,9519,73590,415,"[415, 277, 238, 188, 181, 166, 154, 148, 148, 138]"
+C_capped_multiplicity_5,123756,54212,69544,0.4380555286208345,0.5619444713791655,100811,9519,22945,5,"[5, 5, 5, 5, 5, 5, 5, 5, 5, 5]"

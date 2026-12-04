@@ -225,11 +225,8 @@ class Preprocessor:
         if "service" in df.columns:
             self.engineered_enabled["service_freq"] = True
             self.engineered_enabled["is_unknown_service"] = True
-            # NOTE: is_unknown_service is constant (all 0) in the current
-            # UNSW-NB15 training data because the service value 'unknown'
-            # does not occur there. It is retained for schema compatibility
-            # and future/inference data. STEP 0 confirmed: no 'unknown' in
-            # train service column.
+            # Retain this flag for future data even if training has no
+            # 'unknown' service value.
             self.service_freq_map = df["service"].value_counts()
             df["service_freq"] = (
                 df["service"].map(self.service_freq_map).fillna(0).astype(float)
@@ -239,10 +236,8 @@ class Preprocessor:
         if "dur" in df.columns:
             self.engineered_enabled["dur_log"] = True
             self.engineered_enabled["is_long_conn"] = True
-            # NOTE: is_long_conn is constant (all 0) in the current
-            # UNSW-NB15 training data because no training connection has
-            # dur > 60. It is retained for schema compatibility and
-            # future/inference data. STEP 0 confirmed: is_long_conn constant.
+            # Retain this flag for future data even if training has no
+            # duration above 60 seconds.
             dur = df["dur"].astype(float)
             n_negative = int((dur < 0).sum())
             if n_negative:
@@ -257,11 +252,8 @@ class Preprocessor:
         if "state" in df.columns:
             self.engineered_enabled["is_rejected"] = True
             self.engineered_enabled["is_reset"] = True
-            # NOTE: is_rejected is constant (all 0) in the current
-            # UNSW-NB15 training data because the state value 'REJ' does
-            # not occur there. It is retained for schema compatibility and
-            # future/inference data. STEP 0 confirmed: no 'REJ' in train
-            # state column.
+            # Retain this flag for future data even if training has no
+            # 'REJ' state value.
             df["is_rejected"] = (df["state"] == "REJ").astype(int)
             df["is_reset"] = df["state"].str.contains("RST", na=False).astype(int)
 

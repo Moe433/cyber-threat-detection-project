@@ -1,77 +1,196 @@
 # Cyber Threat Detection with Machine Learning (UNSW-NB15)
 
-A machine learning pipeline that classifies network traffic as normal or malicious
-using the [UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset) intrusion
-detection dataset.
+This repository contains a reproducible cybersecurity machine-learning pipeline
+for binary network-traffic classification on UNSW-NB15. It separates Phase A
+data preparation, grouped training and validation, and final official-test
+evaluation.
 
-## Overview
+This is a research portfolio project. It is not a production-deployed IDS.
 
-This project builds an end-to-end pipeline — from raw network traffic data to a trained,
-evaluated classifier:
+## Repository status
 
-1. **Clean** the raw training/testing sets (`data-cleant.py`)
-2. **Engineer features** specific to network traffic behavior (`feature-engineer.py`)
-3. **Train** a Random Forest classifier (`train-model.py`)
-4. **Evaluate** the model and generate a metrics report (`metrics.py`)
+- Candidate A: existing deduplicated training data.
+- Candidate C: conflict-cleaned official training data with at most five
+  observations retained per identical raw-feature group.
+- Final release-candidate evaluation will use a separate bundle and report
+  namespace so Candidate A artifacts remain intact.
+- A license has not yet been selected. Do not assume a license is granted
+  until one is added explicitly.
 
-Supporting scripts (`verify.py`, `quick-col.py`, `file-checker.py`) were used during
-development to validate data integrity, encodings, and column structure before training.
+## Architecture
 
-## Results
+1. `data-cleant.py`
+   - Loads the official training and test CSVs separately.
+   - Creates the existing cleaned training CSV.
+   - Creates the Candidate C capped-multiplicity training CSV.
+   - Preserves the official test except for missing-label rows.
 
-- **Model**: Random Forest Classifier (100 trees, scikit-learn)
-- **Accuracy**: 95.19%
-- **Test set size**: 51,535 samples
+2. `preprocessor.py`
+   - Fits imputation, feature engineering, ordinal encoding, and scaling only
+     from training/validation training partitions.
+   - Excludes `id`, `label`, and `attack_cat` from features.
+   - Supports unknown categories and missing values.
 
-| Class          | Precision | Recall | F1-score |
-|----------------|-----------|--------|----------|
-| 0 (Normal)     | 0.93      | 0.94   | 0.93     |
-| 1 (Attack)     | 0.96      | 0.96   | 0.96     |
+3. `train-model.py`
+   - Uses `StratifiedGroupKFold(5, shuffle=True, random_state=42)`.
+   - Keeps identical raw-feature groups within a fold.
+   - Trains fixed Random Forest candidates with 100 trees.
+   - Writes a complete pipeline bundle containing preprocessing and model state.
 
-Full report in [`final_model_metrics.txt`](final_model_metrics.txt).
+4. `metrics.py`
+   - Loads a saved pipeline bundle.
+   - Loads the official cleaned test CSV.
+   - Never retrains or refits preprocessing.
+   - Uses the saved 0.5 classification threshold.
+   - Refuses to overwrite existing official-test outputs without `--force`.
 
-## Feature Engineering
+## Candidate A measured results
 
-Beyond the raw traffic fields (packet counts, byte counts, duration, TTL, etc.), the
-pipeline adds engineered features to help the model pick up on attack patterns:
+Candidate A used the existing 100,811-row cleaned training CSV and the fixed
+Random Forest:
 
-- `proto_freq` / `is_rare_proto` — protocol frequency and rarity flag
-- `service_freq` / `is_unknown_service` — service frequency and unknown-service flag
-- `dur_log` / `is_long_conn` — log-scaled duration and long-connection flag
-- `is_rejected` / `is_reset` — connection state flags (`REJ`, `RST`)
+- Training rows: 100,811
+- Official-test rows: 82,332
+- Accuracy: 0.869844
+- ROC-AUC: 0.979622
+- AP/PR-AUC: 0.983669
+- False-positive rate: 0.271568
+- False-negative rate: 0.014736
 
-## Project Structure
+| Class | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| 0, normal | 0.975815 | 0.728432 | 0.834169 | 37,000 |
+| 1, attack | 0.816347 | 0.985264 | 0.892887 | 45,332 |
 
+These are measured Candidate A official-test results. They are not evidence
+that false positives are resolved.
+
+## Candidate C treatment
+
+Candidate C starts from the original official training partition, removes
+missing-label rows and complete conflicting-label feature groups, and retains
+at most five observations per identical feature group. This cap is deterministic:
+rows are grouped in original file order and only the first five rows in each
+group are retained.
+
+Nested training-only validation indicated improvement over Candidate A.
+The existing Candidate A bundle and official reports remain unchanged.
+Candidate C is evaluated separately.
+
+Official Candidate C result:
+
+- Accuracy: 0.870026
+- ROC-AUC: 0.979988
+- AP/PR-AUC: 0.983925
+- False-positive rate: 27.2973%
+- False-negative rate: 1.3258%
+
+Candidate C did not materially reduce the false-positive rate. It should not
+be described as an FPR fix or production-ready IDS.
+
+## Candidate C measured results
+
+Candidate C uses the cap-five training CSV and the same fixed Random Forest
+configuration. It was evaluated once on the official test partition at threshold
+`0.50`:
+
+- Accuracy: 0.870026
+- ROC-AUC: 0.979988
+- AP/PR-AUC: 0.983925
+- False-positive rate: 0.272973
+- False-negative rate: 0.013258
+
+| Class | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| 0, normal | 0.978146 | 0.727027 | 0.834096 | 37,000 |
+| 1, attack | 0.815798 | 0.986742 | 0.893164 | 45,332 |
+
+Candidate C improves attack recall slightly relative to Candidate A
+(98.6742% versus 98.5264%) but raises the official false-positive rate
+(27.2973% versus 27.1568%). The cap-five treatment therefore does not claim
+to resolve or materially reduce the false-positive problem. Candidate A remains
+the established comparison baseline.
+
+## Setup
+
+Python 3.12 is the verified environment. Install the pinned dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
 ```
-.
-├── data-cleant.py          # Combines + cleans the raw train/test sets
-├── feature-engineer.py     # Adds engineered features, normalizes numeric columns
-├── train-model.py          # Trains the Random Forest model, saves it + a feature
-│                            # importance chart
-├── metrics.py               # Re-evaluates the trained model and writes a metrics report
-├── verify.py                # Sanity-checks that label columns exist in the raw data
-├── quick-col.py             # Prints out the engineered dataset's column names
-├── file-checker.py          # Confirms CSV files in /archive are readable and labeled
-├── final_model_metrics.txt  # Saved evaluation report
-├── rf_model_minimal_features.pkl  # Trained model
-└── archive/                 # Raw + processed datasets (not included in this repo —
-                              # see Data below)
+
+Place the official UNSW-NB15 files outside Git under `archive/`:
+
+```text
+archive/UNSW_NB15_training-set.csv
+archive/UNSW_NB15_testing-set.csv
 ```
 
-## Data
+Do not commit raw or cleaned CSVs.
 
-The UNSW-NB15 dataset is not included in this repository due to file size. Download it
-from the [official source](https://research.unsw.edu.au/projects/unsw-nb15-dataset) and
-place the training/testing CSVs in an `archive/` folder at the project root before
-running the pipeline.
+## Run the pipeline
 
-## Running the Pipeline
+Phase A:
 
-```bash
-pip install -r requirements.txt
-
-python data-cleant.py        # produces archive/UNSW_NB15_combined_cleaned.csv
-python feature-engineer.py   # produces archive/UNSW_NB15_engineered_minimal.csv
-python train-model.py        # trains + saves the model and feature importance chart
-python metrics.py            # writes final_model_metrics.txt
+```powershell
+python data-cleant.py
 ```
+
+Candidate A training:
+
+```powershell
+python train-model.py --candidate a
+```
+
+Candidate C training:
+
+```powershell
+python train-model.py --candidate c
+```
+
+Candidate C has not been officially evaluated until the separate Candidate C
+metrics command is run:
+
+```powershell
+python metrics.py --candidate c
+```
+
+Once `reports/candidate_c_test_metrics.json` exists, repeating the evaluation
+requires `--force` and is not recommended without a documented release decision.
+
+## Tests
+
+```powershell
+python -m unittest discover -s tests -v
+python -m compileall -q train-model.py ml_pipeline.py metrics.py preprocessor.py data-cleant.py scripts tests
+python smoke_check_phase_a.py
+git diff --check
+```
+
+## Reports and artifacts
+
+- Candidate A bundle: `artifacts/phase_b_pipeline.joblib`
+- Candidate A reports: `reports/training_results.json`,
+  `reports/training_report.md`, `reports/test_metrics.json`,
+  `reports/test_report.md`, `reports/confusion_matrix.png`
+- Candidate C bundle and reports use separate `candidate_c_*` names.
+- Generated joblib bundles and reports should be reviewed before publication.
+
+## Dataset attribution
+
+The UNSW-NB15 dataset belongs to the UNSW Cyber Range Lab and UNSW. See:
+
+- https://research.unsw.edu.au/projects/unsw-nb15-dataset
+
+Its terms and permitted reuse should be reviewed separately before redistribution.
+This repository does not assert rights to the dataset.
+
+## Scope and limitations
+
+- Official-test FPR and generalization have not been fully resolved.
+- `attack_cat` is retained in cleaned data for reference but is not used as a
+  binary model feature or for reliability claims.
+- Nested grouped validation is training-only and does not prove official-test
+  performance.
+- There is no live packet capture or deployed IDS integration.
+- No claim is made that the model is operationally safe for production use.

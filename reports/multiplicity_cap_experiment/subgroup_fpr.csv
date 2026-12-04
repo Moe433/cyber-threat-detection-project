@@ -1,0 +1,232 @@
+candidate,threshold,group_type,group,normal_rows,false_positives,fpr
+A_current_cleaned,0.50,ttl_quartile:dttl,"(29.0, 254.0]",9249,3569,0.38587955454643746
+A_current_cleaned,0.50,ttl_quartile:sttl,"(31.0, 255.0]",11842,4433,0.3743455497382199
+A_current_cleaned,0.50,state,INT,2536,859,0.3387223974763407
+A_current_cleaned,0.50,service,ftp,1213,235,0.19373454245671887
+A_current_cleaned,0.50,dur_range,"(1,10]",8032,1470,0.1830179282868526
+A_current_cleaned,0.50,service,-,32547,3688,0.11331305496666359
+A_current_cleaned,0.50,state,FIN,36508,3562,0.09756765640407582
+A_current_cleaned,0.50,service,http,5176,488,0.09428129829984544
+A_current_cleaned,0.50,proto,tcp,38165,3568,0.09348879863749508
+A_current_cleaned,0.50,ttl_quartile:ct_state_ttl,"(-0.001, 6.0]",51661,4433,0.08580941135479375
+A_current_cleaned,0.50,dur_range,"(10,60]",884,63,0.07126696832579185
+A_current_cleaned,0.50,dur_range,"(0,1]",42273,2897,0.0685307406618882
+A_current_cleaned,0.50,proto,udp,12771,862,0.06749667214783493
+A_current_cleaned,0.50,ttl_quartile:dttl,"(-0.001, 29.0]",42412,864,0.020371592945392814
+A_current_cleaned,0.50,state,RST,71,1,0.014084507042253521
+A_current_cleaned,0.50,service,smtp,1573,10,0.006357279084551812
+A_current_cleaned,0.50,dur_range,<=0,472,3,0.006355932203389831
+A_current_cleaned,0.50,state,REQ,650,4,0.006153846153846154
+A_current_cleaned,0.50,service,ftp-data,2552,3,0.0011755485893416929
+A_current_cleaned,0.50,state,CON,11883,7,0.0005890768324497181
+A_current_cleaned,0.50,service,dns,7309,2,0.00027363524421945547
+A_current_cleaned,0.50,proto,ospf,61,0,0.0
+A_current_cleaned,0.50,proto,arp,633,0,0.0
+A_current_cleaned,0.50,service,ssh,1284,0,0.0
+A_current_cleaned,0.50,ttl_quartile:sttl,"(-0.001, 31.0]",39819,0,0.0
+A_current_cleaned,0.95,ttl_quartile:dttl,"(29.0, 254.0]",9249,3578,0.3868526327170505
+A_current_cleaned,0.95,ttl_quartile:sttl,"(31.0, 255.0]",11842,4446,0.3754433372741091
+A_current_cleaned,0.95,state,INT,2536,863,0.34029968454258674
+A_current_cleaned,0.95,service,ftp,1213,235,0.19373454245671887
+A_current_cleaned,0.95,dur_range,"(1,10]",8032,1470,0.1830179282868526
+A_current_cleaned,0.95,service,-,32547,3700,0.11368175254247703
+A_current_cleaned,0.95,state,FIN,36508,3571,0.09781417771447354
+A_current_cleaned,0.95,service,http,5176,489,0.09447449768160741
+A_current_cleaned,0.95,proto,tcp,38165,3577,0.09372461679549325
+A_current_cleaned,0.95,ttl_quartile:ct_state_ttl,"(-0.001, 6.0]",51661,4446,0.08606105185730048
+A_current_cleaned,0.95,dur_range,"(10,60]",884,64,0.07239819004524888
+A_current_cleaned,0.95,dur_range,"(0,1]",42273,2909,0.06881460979821635
+A_current_cleaned,0.95,proto,udp,12771,866,0.06780988176337013
+A_current_cleaned,0.95,ttl_quartile:dttl,"(-0.001, 29.0]",42412,868,0.020465905875695557
+A_current_cleaned,0.95,state,RST,71,1,0.014084507042253521
+A_current_cleaned,0.95,service,smtp,1573,10,0.006357279084551812
+A_current_cleaned,0.95,dur_range,<=0,472,3,0.006355932203389831
+A_current_cleaned,0.95,state,REQ,650,4,0.006153846153846154
+A_current_cleaned,0.95,service,ftp-data,2552,3,0.0011755485893416929
+A_current_cleaned,0.95,state,CON,11883,7,0.0005890768324497181
+A_current_cleaned,0.95,service,dns,7309,2,0.00027363524421945547
+A_current_cleaned,0.95,proto,ospf,61,0,0.0
+A_current_cleaned,0.95,proto,arp,633,0,0.0
+A_current_cleaned,0.95,service,ssh,1284,0,0.0
+A_current_cleaned,0.95,ttl_quartile:sttl,"(-0.001, 31.0]",39819,0,0.0
+A_current_cleaned,0.90,state,INT,2536,584,0.2302839116719243
+A_current_cleaned,0.90,ttl_quartile:sttl,"(31.0, 255.0]",11842,2548,0.21516635703428474
+A_current_cleaned,0.90,ttl_quartile:dttl,"(29.0, 254.0]",9249,1961,0.2120229213969078
+A_current_cleaned,0.90,dur_range,"(1,10]",8032,971,0.12089143426294821
+A_current_cleaned,0.90,service,ftp,1213,139,0.1145919208573784
+A_current_cleaned,0.90,service,-,32547,2072,0.06366178142378714
+A_current_cleaned,0.90,service,http,5176,316,0.061051004636785165
+A_current_cleaned,0.90,state,FIN,36508,1957,0.0536046893831489
+A_current_cleaned,0.90,proto,tcp,38165,1960,0.05135595440848945
+A_current_cleaned,0.90,ttl_quartile:ct_state_ttl,"(-0.001, 6.0]",51661,2548,0.0493215384913184
+A_current_cleaned,0.90,dur_range,"(10,60]",884,42,0.04751131221719457
+A_current_cleaned,0.90,proto,udp,12771,586,0.04588520867590635
+A_current_cleaned,0.90,dur_range,"(0,1]",42273,1534,0.03628793792728219
+A_current_cleaned,0.90,state,RST,71,1,0.014084507042253521
+A_current_cleaned,0.90,ttl_quartile:dttl,"(-0.001, 29.0]",42412,587,0.013840422521927756
+A_current_cleaned,0.90,service,smtp,1573,10,0.006357279084551812
+A_current_cleaned,0.90,state,REQ,650,3,0.004615384615384616
+A_current_cleaned,0.90,dur_range,<=0,472,1,0.00211864406779661
+A_current_cleaned,0.90,service,ftp-data,2552,3,0.0011755485893416929
+A_current_cleaned,0.90,state,CON,11883,3,0.00025246149962130775
+A_current_cleaned,0.90,service,dns,7309,1,0.00013681762210972773
+A_current_cleaned,0.90,proto,ospf,61,0,0.0
+A_current_cleaned,0.90,proto,arp,633,0,0.0
+A_current_cleaned,0.90,service,ssh,1284,0,0.0
+A_current_cleaned,0.90,ttl_quartile:sttl,"(-0.001, 31.0]",39819,0,0.0
+B_full_multiplicity,0.50,ttl_quartile:dttl,"(29.0, 254.0]",9799,3890,0.3969792836003674
+B_full_multiplicity,0.50,ttl_quartile:sttl,"(31.0, 255.0]",13224,4836,0.36569872958257715
+B_full_multiplicity,0.50,service,ftp,1218,238,0.19540229885057472
+B_full_multiplicity,0.50,dur_range,"(1,10]",8322,1560,0.18745493871665464
+B_full_multiplicity,0.50,state,INT,5319,938,0.17634893777025756
+B_full_multiplicity,0.50,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",6992,946,0.1352974828375286
+B_full_multiplicity,0.50,service,-,36116,4015,0.11116956473585114
+B_full_multiplicity,0.50,service,http,5348,560,0.10471204188481675
+B_full_multiplicity,0.50,state,FIN,37175,3885,0.10450571620712845
+B_full_multiplicity,0.50,proto,tcp,39121,3889,0.09940952429641368
+B_full_multiplicity,0.50,dur_range,"(10,60]",1068,92,0.08614232209737828
+B_full_multiplicity,0.50,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48612,3890,0.08002139389451164
+B_full_multiplicity,0.50,dur_range,"(0,1]",43584,3182,0.07300844346549193
+B_full_multiplicity,0.50,proto,udp,13526,941,0.0695697175809552
+B_full_multiplicity,0.50,ttl_quartile:dttl,"(-0.001, 29.0]",45805,946,0.02065276716515664
+B_full_multiplicity,0.50,state,RST,71,1,0.014084507042253521
+B_full_multiplicity,0.50,state,REQ,925,7,0.0075675675675675675
+B_full_multiplicity,0.50,service,smtp,1579,10,0.006333122229259025
+B_full_multiplicity,0.50,service,ftp-data,2552,3,0.0011755485893416929
+B_full_multiplicity,0.50,dur_range,<=0,2630,2,0.0007604562737642585
+B_full_multiplicity,0.50,state,CON,12099,5,0.00041325729399123895
+B_full_multiplicity,0.50,service,dns,7493,3,0.0004003736821032964
+B_full_multiplicity,0.50,proto,ospf,64,0,0.0
+B_full_multiplicity,0.50,proto,arp,2859,0,0.0
+B_full_multiplicity,0.50,service,ssh,1291,0,0.0
+B_full_multiplicity,0.50,ttl_quartile:sttl,"(-0.001, 31.0]",42380,0,0.0
+B_full_multiplicity,0.95,ttl_quartile:dttl,"(29.0, 254.0]",9799,1910,0.19491784876007756
+B_full_multiplicity,0.95,ttl_quartile:sttl,"(31.0, 255.0]",13224,2537,0.19184815486993345
+B_full_multiplicity,0.95,state,INT,5319,620,0.1165632637713856
+B_full_multiplicity,0.95,dur_range,"(1,10]",8322,938,0.11271329007450132
+B_full_multiplicity,0.95,service,ftp,1218,127,0.10426929392446634
+B_full_multiplicity,0.95,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",6992,630,0.09010297482837529
+B_full_multiplicity,0.95,dur_range,"(10,60]",1068,64,0.0599250936329588
+B_full_multiplicity,0.95,service,http,5348,318,0.05946148092744952
+B_full_multiplicity,0.95,service,-,36116,2071,0.057343005869974525
+B_full_multiplicity,0.95,state,FIN,37175,1905,0.05124411566913248
+B_full_multiplicity,0.95,proto,tcp,39121,1908,0.04877175941310294
+B_full_multiplicity,0.95,proto,udp,13526,624,0.046133372763566466
+B_full_multiplicity,0.95,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48612,1907,0.03922899695548424
+B_full_multiplicity,0.95,dur_range,"(0,1]",43584,1535,0.035219346549192364
+B_full_multiplicity,0.95,state,RST,71,1,0.014084507042253521
+B_full_multiplicity,0.95,ttl_quartile:dttl,"(-0.001, 29.0]",45805,627,0.013688461958301496
+B_full_multiplicity,0.95,state,REQ,925,7,0.0075675675675675675
+B_full_multiplicity,0.95,service,smtp,1579,10,0.006333122229259025
+B_full_multiplicity,0.95,service,ftp-data,2552,3,0.0011755485893416929
+B_full_multiplicity,0.95,state,CON,12099,4,0.00033060583519299114
+B_full_multiplicity,0.95,service,dns,7493,2,0.0002669157880688643
+B_full_multiplicity,0.95,dur_range,<=0,2630,0,0.0
+B_full_multiplicity,0.95,proto,ospf,64,0,0.0
+B_full_multiplicity,0.95,proto,arp,2859,0,0.0
+B_full_multiplicity,0.95,service,ssh,1291,0,0.0
+B_full_multiplicity,0.95,ttl_quartile:sttl,"(-0.001, 31.0]",42380,0,0.0
+B_full_multiplicity,0.90,ttl_quartile:sttl,"(31.0, 255.0]",13224,786,0.059437386569872956
+B_full_multiplicity,0.90,ttl_quartile:dttl,"(29.0, 254.0]",9799,563,0.05745484233085009
+B_full_multiplicity,0.90,state,INT,5319,219,0.04117315284827975
+B_full_multiplicity,0.90,dur_range,"(1,10]",8322,285,0.03424657534246575
+B_full_multiplicity,0.90,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",6992,225,0.03217963386727689
+B_full_multiplicity,0.90,service,http,5348,128,0.02393418100224383
+B_full_multiplicity,0.90,dur_range,"(10,60]",1068,20,0.018726591760299626
+B_full_multiplicity,0.90,service,-,36116,620,0.017166906634178757
+B_full_multiplicity,0.90,proto,udp,13526,223,0.016486766228005323
+B_full_multiplicity,0.90,service,ftp,1218,19,0.015599343185550082
+B_full_multiplicity,0.90,state,FIN,37175,561,0.015090786819098857
+B_full_multiplicity,0.90,proto,tcp,39121,562,0.014365685948723192
+B_full_multiplicity,0.90,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48612,561,0.011540360404838312
+B_full_multiplicity,0.90,dur_range,"(0,1]",43584,481,0.011036160058737152
+B_full_multiplicity,0.90,service,smtp,1579,10,0.006333122229259025
+B_full_multiplicity,0.90,ttl_quartile:dttl,"(-0.001, 29.0]",45805,223,0.0048684641414692715
+B_full_multiplicity,0.90,state,REQ,925,4,0.004324324324324324
+B_full_multiplicity,0.90,service,ftp-data,2552,3,0.0011755485893416929
+B_full_multiplicity,0.90,state,CON,12099,2,0.00016530291759649557
+B_full_multiplicity,0.90,service,dns,7493,1,0.00013345789403443215
+B_full_multiplicity,0.90,dur_range,<=0,2630,0,0.0
+B_full_multiplicity,0.90,proto,ospf,64,0,0.0
+B_full_multiplicity,0.90,proto,arp,2859,0,0.0
+B_full_multiplicity,0.90,service,ssh,1291,0,0.0
+B_full_multiplicity,0.90,state,RST,71,0,0.0
+B_full_multiplicity,0.90,ttl_quartile:sttl,"(-0.001, 31.0]",42380,0,0.0
+C_capped_multiplicity_5,0.50,ttl_quartile:dttl,"(29.0, 254.0]",9799,3830,0.3908562098173283
+C_capped_multiplicity_5,0.50,ttl_quartile:sttl,"(31.0, 255.0]",13050,4795,0.3674329501915709
+C_capped_multiplicity_5,0.50,state,INT,3930,956,0.24325699745547075
+C_capped_multiplicity_5,0.50,service,ftp,1218,233,0.19129720853858784
+C_capped_multiplicity_5,0.50,dur_range,"(1,10]",8322,1525,0.18324921893775534
+C_capped_multiplicity_5,0.50,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",5750,968,0.16834782608695653
+C_capped_multiplicity_5,0.50,service,-,34724,3976,0.11450293744960258
+C_capped_multiplicity_5,0.50,service,http,5348,564,0.10545998504113688
+C_capped_multiplicity_5,0.50,state,FIN,37175,3825,0.10289172831203766
+C_capped_multiplicity_5,0.50,proto,tcp,39118,3828,0.09785776368935017
+C_capped_multiplicity_5,0.50,dur_range,"(10,60]",1068,96,0.0898876404494382
+C_capped_multiplicity_5,0.50,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48462,3827,0.07896908918327762
+C_capped_multiplicity_5,0.50,dur_range,"(0,1]",43410,3173,0.07309375719880212
+C_capped_multiplicity_5,0.50,proto,udp,13355,964,0.0721827031074504
+C_capped_multiplicity_5,0.50,ttl_quartile:dttl,"(-0.001, 29.0]",44413,965,0.021727872469772366
+C_capped_multiplicity_5,0.50,state,RST,71,1,0.014084507042253521
+C_capped_multiplicity_5,0.50,state,REQ,922,9,0.009761388286334056
+C_capped_multiplicity_5,0.50,service,smtp,1579,10,0.006333122229259025
+C_capped_multiplicity_5,0.50,service,ftp-data,2552,3,0.0011755485893416929
+C_capped_multiplicity_5,0.50,dur_range,<=0,1412,1,0.000708215297450425
+C_capped_multiplicity_5,0.50,state,CON,12099,4,0.00033060583519299114
+C_capped_multiplicity_5,0.50,service,dns,7493,2,0.0002669157880688643
+C_capped_multiplicity_5,0.50,proto,ospf,64,0,0.0
+C_capped_multiplicity_5,0.50,proto,arp,1641,0,0.0
+C_capped_multiplicity_5,0.50,service,ssh,1291,0,0.0
+C_capped_multiplicity_5,0.50,ttl_quartile:sttl,"(-0.001, 31.0]",41162,0,0.0
+C_capped_multiplicity_5,0.95,ttl_quartile:dttl,"(29.0, 254.0]",9799,3239,0.3305439330543933
+C_capped_multiplicity_5,0.95,ttl_quartile:sttl,"(31.0, 255.0]",13050,4121,0.3157854406130268
+C_capped_multiplicity_5,0.95,state,INT,3930,873,0.22213740458015266
+C_capped_multiplicity_5,0.95,service,ftp,1218,204,0.16748768472906403
+C_capped_multiplicity_5,0.95,dur_range,"(1,10]",8322,1371,0.1647440519105984
+C_capped_multiplicity_5,0.95,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",5750,885,0.15391304347826087
+C_capped_multiplicity_5,0.95,service,-,34724,3400,0.09791498675267826
+C_capped_multiplicity_5,0.95,service,http,5348,495,0.09255796559461481
+C_capped_multiplicity_5,0.95,state,FIN,37175,3234,0.08699394754539341
+C_capped_multiplicity_5,0.95,proto,tcp,39118,3237,0.0827496293266527
+C_capped_multiplicity_5,0.95,dur_range,"(10,60]",1068,86,0.08052434456928839
+C_capped_multiplicity_5,0.95,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48462,3236,0.06677396723205811
+C_capped_multiplicity_5,0.95,proto,udp,13355,881,0.06596780232122801
+C_capped_multiplicity_5,0.95,dur_range,"(0,1]",43410,2663,0.06134531214005989
+C_capped_multiplicity_5,0.95,ttl_quartile:dttl,"(-0.001, 29.0]",44413,882,0.019859050278071735
+C_capped_multiplicity_5,0.95,state,RST,71,1,0.014084507042253521
+C_capped_multiplicity_5,0.95,state,REQ,922,9,0.009761388286334056
+C_capped_multiplicity_5,0.95,service,smtp,1579,10,0.006333122229259025
+C_capped_multiplicity_5,0.95,service,ftp-data,2552,3,0.0011755485893416929
+C_capped_multiplicity_5,0.95,dur_range,<=0,1412,1,0.000708215297450425
+C_capped_multiplicity_5,0.95,state,CON,12099,4,0.00033060583519299114
+C_capped_multiplicity_5,0.95,service,dns,7493,2,0.0002669157880688643
+C_capped_multiplicity_5,0.95,proto,ospf,64,0,0.0
+C_capped_multiplicity_5,0.95,proto,arp,1641,0,0.0
+C_capped_multiplicity_5,0.95,service,ssh,1291,0,0.0
+C_capped_multiplicity_5,0.95,ttl_quartile:sttl,"(-0.001, 31.0]",41162,0,0.0
+C_capped_multiplicity_5,0.90,ttl_quartile:sttl,"(31.0, 255.0]",13050,2009,0.15394636015325672
+C_capped_multiplicity_5,0.90,ttl_quartile:dttl,"(29.0, 254.0]",9799,1468,0.14981120522502298
+C_capped_multiplicity_5,0.90,state,INT,3930,534,0.13587786259541984
+C_capped_multiplicity_5,0.90,ttl_quartile:ct_state_ttl,"(1.0, 6.0]",5750,544,0.09460869565217392
+C_capped_multiplicity_5,0.90,dur_range,"(1,10]",8322,756,0.09084354722422494
+C_capped_multiplicity_5,0.90,service,ftp,1218,89,0.07307060755336617
+C_capped_multiplicity_5,0.90,service,http,5348,275,0.05142109199700823
+C_capped_multiplicity_5,0.90,dur_range,"(10,60]",1068,53,0.04962546816479401
+C_capped_multiplicity_5,0.90,service,-,34724,1624,0.046768805437161616
+C_capped_multiplicity_5,0.90,proto,udp,13355,540,0.040434294271808315
+C_capped_multiplicity_5,0.90,state,FIN,37175,1464,0.0393813046402152
+C_capped_multiplicity_5,0.90,proto,tcp,39118,1467,0.037501917275934354
+C_capped_multiplicity_5,0.90,ttl_quartile:ct_state_ttl,"(-0.001, 1.0]",48462,1465,0.030229870826627047
+C_capped_multiplicity_5,0.90,dur_range,"(0,1]",43410,1200,0.027643400138217002
+C_capped_multiplicity_5,0.90,state,RST,71,1,0.014084507042253521
+C_capped_multiplicity_5,0.90,ttl_quartile:dttl,"(-0.001, 29.0]",44413,541,0.012181118141084817
+C_capped_multiplicity_5,0.90,state,REQ,922,7,0.007592190889370932
+C_capped_multiplicity_5,0.90,service,smtp,1579,10,0.006333122229259025
+C_capped_multiplicity_5,0.90,service,ftp-data,2552,3,0.0011755485893416929
+C_capped_multiplicity_5,0.90,state,CON,12099,3,0.0002479543763947434
+C_capped_multiplicity_5,0.90,service,dns,7493,1,0.00013345789403443215
+C_capped_multiplicity_5,0.90,dur_range,<=0,1412,0,0.0
+C_capped_multiplicity_5,0.90,proto,ospf,64,0,0.0
+C_capped_multiplicity_5,0.90,proto,arp,1641,0,0.0
+C_capped_multiplicity_5,0.90,service,ssh,1291,0,0.0
+C_capped_multiplicity_5,0.90,ttl_quartile:sttl,"(-0.001, 31.0]",41162,0,0.0

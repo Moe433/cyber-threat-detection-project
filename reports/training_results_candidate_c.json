@@ -1,0 +1,485 @@
+{
+  "candidate_model_parameters": {
+    "DecisionTreeClassifier": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 12,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "DummyClassifier": {
+      "constant": null,
+      "random_state": null,
+      "strategy": "most_frequent"
+    },
+    "HistGradientBoostingClassifier": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.1,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 100,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "RandomForestClassifier": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "classification_threshold": 0.5,
+  "cross_validation": {
+    "group_source": "SHA-256 of canonical raw feature columns excluding id, label, attack_cat",
+    "n_splits": 5,
+    "random_state": 42,
+    "shuffle": true,
+    "stratify": [
+      "label"
+    ],
+    "unique_group_count": 100811
+  },
+  "dataset": {
+    "capped_multiplicity": 5,
+    "class_distribution": {
+      "0": 54212,
+      "1": 69544
+    },
+    "cleaned_training_path": "archive/UNSW_NB15_train_capped.csv",
+    "row_count": 123756,
+    "sha256": "92e154909cfb75123d1aca8961f898e42ed3d0a879e67deb952bdd32bc051a91",
+    "training_candidate": "C_capped_multiplicity_5"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "models": {
+        "DecisionTreeClassifier": {
+          "accuracy": 0.9188348416289592,
+          "attack_f1": 0.9282218014219872,
+          "attack_precision": 0.9225852272727273,
+          "attack_recall": 0.9339276727298871,
+          "average_precision": 0.9815705162576462,
+          "roc_auc": 0.9808116898653648
+        },
+        "DummyClassifier": {
+          "accuracy": 0.5619343891402715,
+          "attack_f1": 0.719536483795039,
+          "attack_precision": 0.5619343891402715,
+          "attack_recall": 1.0,
+          "average_precision": 0.5619343891402715,
+          "roc_auc": 0.5
+        },
+        "HistGradientBoostingClassifier": {
+          "accuracy": 0.9354395604395604,
+          "attack_f1": 0.943413597733711,
+          "attack_precision": 0.9295234107878027,
+          "attack_recall": 0.9577252138902869,
+          "average_precision": 0.9900340950028417,
+          "roc_auc": 0.9874524788723839
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.9375,
+          "attack_f1": 0.9452098459358952,
+          "attack_precision": 0.9314533016892363,
+          "attack_recall": 0.9593788194694083,
+          "average_precision": 0.9904699830092417,
+          "roc_auc": 0.9884741524909207
+        }
+      },
+      "shared_group_count": 0,
+      "train_class_counts": {
+        "0": 43369,
+        "1": 55635
+      },
+      "train_rows": 99004,
+      "validation_class_counts": {
+        "0": 10843,
+        "1": 13909
+      },
+      "validation_rows": 24752
+    },
+    {
+      "fold": 2,
+      "models": {
+        "DecisionTreeClassifier": {
+          "accuracy": 0.9218617429598804,
+          "attack_f1": 0.9313941113870167,
+          "attack_precision": 0.9192633569077796,
+          "attack_recall": 0.9438493062046157,
+          "average_precision": 0.9829528410124818,
+          "roc_auc": 0.982077766557279
+        },
+        "DummyClassifier": {
+          "accuracy": 0.5619570926427215,
+          "attack_f1": 0.7195550957061563,
+          "attack_precision": 0.5619570926427215,
+          "attack_recall": 1.0,
+          "average_precision": 0.5619570926427215,
+          "roc_auc": 0.5
+        },
+        "HistGradientBoostingClassifier": {
+          "accuracy": 0.9385479374570724,
+          "attack_f1": 0.94628288892813,
+          "attack_precision": 0.9299597389976398,
+          "attack_recall": 0.963189301890862,
+          "average_precision": 0.9903277058192874,
+          "roc_auc": 0.9880094497544977
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.9389519615369076,
+          "attack_f1": 0.9464924395339779,
+          "attack_precision": 0.9325889741800418,
+          "attack_recall": 0.9608167373642965,
+          "average_precision": 0.9897772635974276,
+          "roc_auc": 0.988165413183426
+        }
+      },
+      "shared_group_count": 0,
+      "train_class_counts": {
+        "0": 43370,
+        "1": 55635
+      },
+      "train_rows": 99005,
+      "validation_class_counts": {
+        "0": 10842,
+        "1": 13909
+      },
+      "validation_rows": 24751
+    },
+    {
+      "fold": 3,
+      "models": {
+        "DecisionTreeClassifier": {
+          "accuracy": 0.9238818633590562,
+          "attack_f1": 0.9333191760458696,
+          "attack_precision": 0.9190715181932246,
+          "attack_recall": 0.9480155306298533,
+          "average_precision": 0.982032873471572,
+          "roc_auc": 0.9820869304090268
+        },
+        "DummyClassifier": {
+          "accuracy": 0.561916690234738,
+          "attack_f1": 0.7195219741845366,
+          "attack_precision": 0.561916690234738,
+          "attack_recall": 1.0,
+          "average_precision": 0.561916690234738,
+          "roc_auc": 0.5
+        },
+        "HistGradientBoostingClassifier": {
+          "accuracy": 0.9394367904327098,
+          "attack_f1": 0.9467968056787932,
+          "attack_precision": 0.9348846989556319,
+          "attack_recall": 0.9590163934426229,
+          "average_precision": 0.9908449204573778,
+          "roc_auc": 0.9885973519454109
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.9411740939760009,
+          "attack_f1": 0.9483651322788851,
+          "attack_precision": 0.9356892932120364,
+          "attack_recall": 0.9613891285591026,
+          "average_precision": 0.9905198085770376,
+          "roc_auc": 0.9888937059441032
+        }
+      },
+      "shared_group_count": 0,
+      "train_class_counts": {
+        "0": 43369,
+        "1": 55636
+      },
+      "train_rows": 99005,
+      "validation_class_counts": {
+        "0": 10843,
+        "1": 13908
+      },
+      "validation_rows": 24751
+    },
+    {
+      "fold": 4,
+      "models": {
+        "DecisionTreeClassifier": {
+          "accuracy": 0.9217809381439134,
+          "attack_f1": 0.9311277125578086,
+          "attack_precision": 0.9215548200830928,
+          "attack_recall": 0.9409015745200949,
+          "average_precision": 0.9829403508688362,
+          "roc_auc": 0.9817459161414294
+        },
+        "DummyClassifier": {
+          "accuracy": 0.5619570926427215,
+          "attack_f1": 0.7195550957061563,
+          "attack_precision": 0.5619570926427215,
+          "attack_recall": 1.0,
+          "average_precision": 0.5619570926427215,
+          "roc_auc": 0.5
+        },
+        "HistGradientBoostingClassifier": {
+          "accuracy": 0.9398812169205285,
+          "attack_f1": 0.9471628435480435,
+          "attack_precision": 0.9357328281765243,
+          "attack_recall": 0.9588755482061975,
+          "average_precision": 0.9905583538573494,
+          "roc_auc": 0.9881843984210807
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.9401236313684296,
+          "attack_f1": 0.9473272675575775,
+          "attack_precision": 0.9367400014057777,
+          "attack_recall": 0.9581565892587534,
+          "average_precision": 0.9902976306984121,
+          "roc_auc": 0.988667358198809
+        }
+      },
+      "shared_group_count": 0,
+      "train_class_counts": {
+        "0": 43370,
+        "1": 55635
+      },
+      "train_rows": 99005,
+      "validation_class_counts": {
+        "0": 10842,
+        "1": 13909
+      },
+      "validation_rows": 24751
+    },
+    {
+      "fold": 5,
+      "models": {
+        "DecisionTreeClassifier": {
+          "accuracy": 0.9240838753989737,
+          "attack_f1": 0.9328280842240733,
+          "attack_precision": 0.9276877133105802,
+          "attack_recall": 0.9380257387303185,
+          "average_precision": 0.9828864814184348,
+          "roc_auc": 0.9823836026219867
+        },
+        "DummyClassifier": {
+          "accuracy": 0.5619570926427215,
+          "attack_f1": 0.7195550957061563,
+          "attack_precision": 0.5619570926427215,
+          "attack_recall": 1.0,
+          "average_precision": 0.5619570926427215,
+          "roc_auc": 0.5
+        },
+        "HistGradientBoostingClassifier": {
+          "accuracy": 0.9389923639448912,
+          "attack_f1": 0.9464501028441733,
+          "attack_precision": 0.9338652110014697,
+          "attack_recall": 0.9593788194694083,
+          "average_precision": 0.9910091346945664,
+          "roc_auc": 0.9888276120394602
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.9415377156478526,
+          "attack_f1": 0.9486679201106815,
+          "attack_precision": 0.936344537815126,
+          "attack_recall": 0.9613200086275073,
+          "average_precision": 0.9912302685138306,
+          "roc_auc": 0.989519920036805
+        }
+      },
+      "shared_group_count": 0,
+      "train_class_counts": {
+        "0": 43370,
+        "1": 55635
+      },
+      "train_rows": 99005,
+      "validation_class_counts": {
+        "0": 10842,
+        "1": 13909
+      },
+      "validation_rows": 24751
+    }
+  ],
+  "git_commit": "db93123fdbd7f8fc93e5c0bfdc9801682e36f0d0",
+  "model_summaries": {
+    "DecisionTreeClassifier": {
+      "accuracy": {
+        "mean": 0.9220886522981566,
+        "std": 0.0018936726670926109
+      },
+      "attack_f1": {
+        "mean": 0.9313781771273512,
+        "std": 0.0017829975538656193
+      },
+      "attack_precision": {
+        "mean": 0.9220325271534808,
+        "std": 0.003128919617080521
+      },
+      "attack_recall": {
+        "mean": 0.9409439645629538,
+        "std": 0.004820668972374106
+      },
+      "average_precision": {
+        "mean": 0.9824766126057941,
+        "std": 0.0005705706138399108
+      },
+      "roc_auc": {
+        "mean": 0.9818211811190174,
+        "std": 0.0005436017158403698
+      }
+    },
+    "DummyClassifier": {
+      "accuracy": {
+        "mean": 0.5619444714606348,
+        "std": 1.643978350244704e-05
+      },
+      "attack_f1": {
+        "mean": 0.719544749019609,
+        "std": 1.3477157098531264e-05
+      },
+      "attack_precision": {
+        "mean": 0.5619444714606348,
+        "std": 1.643978350244704e-05
+      },
+      "attack_recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "average_precision": {
+        "mean": 0.5619444714606348,
+        "std": 1.643978350244704e-05
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      }
+    },
+    "HistGradientBoostingClassifier": {
+      "accuracy": {
+        "mean": 0.9384595738389525,
+        "std": 0.0015740505507135672
+      },
+      "attack_f1": {
+        "mean": 0.9460212477465703,
+        "std": 0.0013384276201848214
+      },
+      "attack_precision": {
+        "mean": 0.9327931775838136,
+        "std": 0.0025645667090751266
+      },
+      "attack_recall": {
+        "mean": 0.9596370553798754,
+        "std": 0.0018603974498746594
+      },
+      "average_precision": {
+        "mean": 0.9905548419662844,
+        "std": 0.0003502307743620658
+      },
+      "roc_auc": {
+        "mean": 0.9882142582065667,
+        "std": 0.00047877126060009864
+      }
+    },
+    "RandomForestClassifier": {
+      "accuracy": {
+        "mean": 0.9398574805058381,
+        "std": 0.001483588648004053
+      },
+      "attack_f1": {
+        "mean": 0.9472125210834035,
+        "std": 0.001264048324563354
+      },
+      "attack_precision": {
+        "mean": 0.9345632216604436,
+        "std": 0.002133014288893666
+      },
+      "attack_recall": {
+        "mean": 0.9602122566558137,
+        "std": 0.0012568154061348988
+      },
+      "average_precision": {
+        "mean": 0.9904589908791899,
+        "std": 0.0004667928884700672
+      },
+      "roc_auc": {
+        "mean": 0.9887441099708127,
+        "std": 0.0004556134460058724
+      }
+    }
+  },
+  "official_test_note": "The official test set was not used during training, model selection, or threshold selection.",
+  "official_test_used": false,
+  "random_seeds": {
+    "numpy_python_sklearn": 42
+  },
+  "selected_model_class": "RandomForestClassifier",
+  "selected_model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "selection": {
+    "rationale": "Best mean AP was 0.990555. Models within 0.002 were: RandomForestClassifier, HistGradientBoostingClassifier. The simplest eligible model is RandomForestClassifier.",
+    "rule": "Select primarily by mean average precision (PR-AUC). If a simpler model is within 0.002 mean AP of the best, select the simplest eligible model.",
+    "selected_model": "RandomForestClassifier",
+    "simplicity_order": [
+      "DummyClassifier",
+      "DecisionTreeClassifier",
+      "RandomForestClassifier",
+      "HistGradientBoostingClassifier"
+    ]
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1"
+  }
+}
