@@ -3,3 +3,15 @@ archive/
 __pycache__/
 .DS_Store
 rf_model_minimal_features.pkl
+/artifacts/
+*.joblib
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.tmp
+*.backup
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
